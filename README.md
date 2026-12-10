@@ -11,63 +11,45 @@ Mise en place de script d'automatisation pour la sauvegarde, monitoring et la ro
   <img width="600" height="320" alt="devops_logo" src="https://github.com/user-attachments/assets/debe2506-2dbe-4dc4-b8c1-7c5ae7b938cf" />
 </p>
 
-## Script BASH - Monitoring Disque
-> **monitoring_disque.sh** permet d'afficher l'espace disque, alerte si un seuil critique est atteint (80%), un log (alerte_disque.log) est aussi créé.
+## Contexte & Objectifs
 
-### Exemple d'éxécution
+Dans le cadre de l'optimisation d'un parc de serveurs Linux en production, ce projet vise à automatiser les tâches d'administration courantes :
 
-```bash
-chmod +x monitoring_disque.sh
-./monitoring_disque.sh
-```
+* **Automatisation :** Réalisation de sauvegardes, surveillance système et nettoyage des journaux.
 
-### Exemple de sortie attendu
+* **Choix technologiques :** Utilisation de **Bash** pour les tâches système immédiates et de **Python** pour les traitements plus complexes.
 
-```text
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/sdd       1007G  6.1G  950G   1% /
-*2026-11-26 09:14:40 - OK : Disque à 1% (seuil max : 80%)
-```
-### Vérification des logs
+* **Bonnes pratiques DevOps :** Scripts sécurisés, commentés, avec gestion d'erreurs, journalisation et versionnement sous **Git**.
 
-```bash
-cat /var/log/alerte_disque.log
-```
+## Scripts développés
 
-## Script PYTHON - Backup 
-> **backup.py** permet de sauvegarder un dossier spécifié vers un répertoire de sauvegarde, gestion des erreurs, et envoi d'un email.
+| Script | Langage | Description |
+| :--- | :--- | :--- |
+| `monitoring_disque.sh` | Bash | Surveille l'espace disque, alerte au-delà d'un seuil critique (ex: 80%) et journalise les alertes. |
 
-### Exemple d'éxécution
+| `backup.py` | Python | Sauvegarde un dossier cible avec horodatage, gestion d'erreurs et notification par email (simulée). |
 
-**1. En ligne de commande (Bash) :**
+| `log_rotate.sh` | Bash | Effectue la rotation des logs et purge les fichiers selon l'ancienneté (X jours) ou la taille max. |
+| *(Option)* `audit_utilisateur.sh`| Bash | Audit des connexions actives (alertes `root` hors horaires) |
 
-```bash
-chmod +x backup.py
-python3 backup.py /chemin/vers/source /chemin/vers/destination --email admin@example.com
-```
 
-**2. Depuis VS Code (terminal intégré ou lanceur) :**
+## Structure du dépôt
 
 ```text
-python3 backup.py ./dossier_source ./dossier_sauvegarde --email admin@example.com
-```
-
-## Exemple de sortie attendu 
-
-```text
-[SUCCES] Sauvegarde créée : /chemin/vers/destination/dossier_source_2026-11-26_09-50-00
-
---- Notification email ---
-Destinataire : admin@example.com
-Objet : Sauvegarde terminée avec succès
-Message : La sauvegarde a été créée ici : /chemin/vers/destination/dossier_source_2026-11-26_09-50-00
---------------------------
-```
-## Vérification des logs et de la sauvegarde
-```bash
-ls -la /chemin/vers/destination/
-cat ../logs/backup.log
-```
-
-## Script BASH - Gestion Log
-> **log_rotate.sh** permet de trier les logs d'un dossier donné, supprime les logs vieux de plus de X jours ou au-delà d'une certaine taille.
+.
+├── scripts/
+│   ├── bash/
+│   │   ├── monitoring_disque/
+│   │   │   ├── monitoring_disque.md
+│   │   │   └── monitoring_disque.sh
+│   │   ├── audit_utilisateur/
+│   │   │   ├── audit_utilisateur.md
+│   │   │   └── audit_utilisateur.sh
+│   │   └── log_rotate/
+│   │       ├── log_rotate.md
+│   │       └── log_rotate.sh
+│   └── python/
+│       └── backup/
+│           ├── backup.md
+│           └── backup.py
+└── README.md
