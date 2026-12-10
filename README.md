@@ -26,17 +26,15 @@ Dans le cadre de l'optimisation d'un parc de serveurs Linux en production, ce pr
 | Script | Langage | Description |
 | :--- | :--- | :--- |
 | `monitoring_disque.sh` | Bash | Surveille l'espace disque, alerte au-delà d'un seuil critique (ex: 80%) et journalise les alertes. |
-
 | `backup.py` | Python | Sauvegarde un dossier cible avec horodatage, gestion d'erreurs et notification par email (simulée). |
-
 | `log_rotate.sh` | Bash | Effectue la rotation des logs et purge les fichiers selon l'ancienneté (X jours) ou la taille max. |
-| *(Option)* `audit_utilisateur.sh`| Bash | Audit des connexions actives (alertes `root` hors horaires) |
+| `audit_utilisateur.sh` | Bash | Audit des connexions actives (alertes `root` hors horaires) |
 
 
 ## Structure du dépôt
 
 ```text
-.
+
 ├── scripts/
 │   ├── bash/
 │   │   ├── monitoring_disque/
